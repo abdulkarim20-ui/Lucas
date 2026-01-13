@@ -1,0 +1,14 @@
+# Lucas Application Configuration
+
+scan:
+  tolerance: 0.6  # Face matching tolerance (lower = stricter, 0.0-1.0, library default for strong matching)
+  output_folder: "User Match"  # Name of folder for matched images
+
+server:
+  host: "0.0.0.0"  # Server host (0.0.0.0 for all interfaces)
+  port: 8000  # Server port
+
+ui:
+  theme: "dark"  # UI theme (dark/light)
+  window_width: 960
+  window_height: 600

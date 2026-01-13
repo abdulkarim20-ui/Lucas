@@ -1,0 +1,10 @@
+customtkinter
+pillow
+packaging
+face-recognition
+numpy
+opencv-python
+flask
+waitress
+qrcode
+pyyaml
