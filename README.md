@@ -1,4 +1,4 @@
-# Lucas – Privacy-First Offline AI Utility
+# Lucas — Face Match & Photo Share
 
 ## Problem Statement
 
@@ -241,3 +241,4 @@ Built with:
 Created and maintained by **Abdulkarim**.
 
 - GitHub: https://github.com/abdulkarim20-ui
+
