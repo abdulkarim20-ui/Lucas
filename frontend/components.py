@@ -548,10 +548,22 @@ class GridGallery(ctk.CTkScrollableFrame):
             
             card = ctk.CTkFrame(self, fg_color="#18181b", corner_radius=8)
             card.grid(row=row, column=col, padx=5, pady=5, sticky="nsew")
+            card.configure(cursor="hand2")
+            
+            # Click Handler
+            def open_image(p=path):
+                try:
+                    os.startfile(p)
+                except Exception as e:
+                    logger.error(f"Failed to open image: {e}")
+
+            # Bind to all parts of the card
+            card.bind("<Button-1>", lambda e: open_image())
             
             # Image
             img_label = ctk.CTkLabel(card, text="", image=ctk_img, corner_radius=6)
             img_label.pack(padx=4, pady=(4, 2))
+            img_label.bind("<Button-1>", lambda e: open_image())
             
             # Filename
             fname = os.path.basename(path)
@@ -559,6 +571,7 @@ class GridGallery(ctk.CTkScrollableFrame):
             
             lbl = ctk.CTkLabel(card, text=fname, font=("Segoe UI", 10), text_color="#a1a1aa")
             lbl.pack(pady=(0, 4))
+            lbl.bind("<Button-1>", lambda e: open_image())
             
             self.image_count += 1
             

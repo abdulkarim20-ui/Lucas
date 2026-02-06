@@ -1,6 +1,7 @@
 import customtkinter as ctk
 import os
-from PIL import Image
+from PIL import Image, ImageTk
+import ctypes
 from frontend.theme import *
 from frontend.components import TabBar
 from frontend.views.home_view import HomeView
@@ -12,6 +13,15 @@ from backend.config import config
 theme = config.get('ui', 'theme')
 ctk.set_appearance_mode(theme.capitalize())
 ctk.set_default_color_theme("blue")
+# Fix taskbar icon on Windows by setting a unique AppUserModelID
+# This MUST be called before any windows are created to work reliably
+try:
+    import sys
+    myappid = u'mycompany.myproduct.subproduct.version' # Set this to a unique string
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
+except Exception as e:
+    logger.debug(f"Failed to set AppUserModelID: {e}")
+
 logger.info(f"Lucas application starting with {theme} theme")
 
 class LucasApp(ctk.CTk):
@@ -139,10 +149,21 @@ class LucasApp(ctk.CTk):
                  dark_image=Image.open(os.path.join(image_path, "icons/scanQR.png")),
                  size=(100, 100))
 
-        # Set Window Icon
-        icon_path = os.path.join(image_path, "icons/logo.ico")
-        if os.path.exists(icon_path):
-            self.iconbitmap(icon_path)
+        # Set Window Icon (Using PNG for higher fidelity)
+        # A 10ms delay is usually enough to override the CTk default
+        self.after(10, self.set_window_icon)
+
+    def set_window_icon(self):
+        try:
+            image_path = os.path.join(os.path.dirname(os.path.realpath(__file__)), "frontend", "assets")
+            ico_path = os.path.join(image_path, "icons/logo.ico")
+
+            if os.path.exists(ico_path):
+                # Use iconbitmap for native Windows ICO support (best for taskbar)
+                self.iconbitmap(ico_path)
+                logger.info("Window icon updated with ICO logo")
+        except Exception as e:
+            logger.warning(f"Could not set window icon: {e}")
 
 if __name__ == "__main__":
     logger.info("="*50)
