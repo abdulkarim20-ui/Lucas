@@ -1,4 +1,8 @@
-# Lucas — Face Match & Photo Share
+<p align="center">
+  <img src="frontend/assets/icons/logo.png" width="128" alt="Lucas Logo" />
+</p>
+
+# Lucas – Privacy-First Offline AI Utility
 
 ## Problem Statement
 
@@ -11,6 +15,8 @@ Managing large photo collections is challenging. Finding all photos of a specifi
 - **Built-in local file sharing** that lets users instantly share photos or folders across devices on the same network — no third-party apps required
 
 All processing happens locally on your device. No data ever leaves your machine.
+
+---
 
 ## Who Is This For?
 
@@ -143,19 +149,39 @@ The file sharing subsystem is a self-contained service that runs locally, servin
 
 ## Usage
 
-### Face Matching
+### 🔍 Face Matching
 
-1. Click **"Click to Upload"** to select a reference image containing the person's face
-2. Click **"Browse Folder"** to select the folder containing images to scan
-3. Click **"Start Scan"** to begin processing
-4. Matched images are saved to `<source_folder>/User Match/<reference_image_name>/`
+When you launch Lucas, you'll be greeted with a clean scanning interface.
 
-### File Sharing
+<p align="center">
+  <img src="docs/main%20start_window.png" width="80%" alt="Main Start Window" />
+</p>
 
-1. Switch to the **"Share"** tab
-2. Select a file or folder to share
-3. Scan the QR code with another device on the same network, or copy the link
-4. Download the file/folder from the other device
+1. **Upload Reference**: Click **"Click to Upload"** to select a reference image containing the person's face.
+2. **Select Source**: Click **"Browse Folder"** to select the directory containing the images you want to scan.
+3. **Start Process**: Click **"Start Scan"**. Lucas will begin processing your library, showing you matches in real-time.
+
+<p align="center">
+  <img src="docs/main%20window_with%20example.png" width="80%" alt="Main Window Scanning" />
+</p>
+
+4. **Review Results**: Matched images are automatically organized into `<source_folder>/User Match/<reference_image_name>/`.
+
+### 📱 Local File Sharing
+
+Switch to the **Share** tab to instantly transfer files across your local network.
+
+<p align="center">
+  <img src="docs/share%20window.png" width="80%" alt="Share Window" />
+</p>
+
+1. **Select Data**: Click the select area to choose a file or an entire folder you wish to share.
+2. **Generate Link**: Lucas will instantly package the data (zipping folders if necessary) and generate a local link.
+3. **Scan & Download**: A QR code will appear. Simply scan it with another device on the same network to start the download.
+
+<p align="center">
+  <img src="docs/share%20window%20with%20example.png" width="80%" alt="Share Window with QR" />
+</p>
 
 ## Configuration
 
@@ -241,4 +267,3 @@ Built with:
 Created and maintained by **Abdulkarim**.
 
 - GitHub: https://github.com/abdulkarim20-ui
-
